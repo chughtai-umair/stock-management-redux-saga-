@@ -1,0 +1,105 @@
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-left: 4px solid;
+  min-width: 320px;
+  max-width: 480px;
+  animation: slideIn 0.3s ease-out;
+
+  &--success {
+    border-left-color: #28a745;
+    
+    .toast__icon {
+      color: #28a745;
+    }
+  }
+
+  &--error {
+    border-left-color: #dc3545;
+    
+    .toast__icon {
+      color: #dc3545;
+    }
+  }
+
+  &--warning {
+    border-left-color: #ffc107;
+    
+    .toast__icon {
+      color: #ffc107;
+    }
+  }
+
+  &--info {
+    border-left-color: #007bff;
+    
+    .toast__icon {
+      color: #007bff;
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  &__content {
+    flex: 1;
+  }
+
+  &__title {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  &__message {
+    margin: 0;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.4;
+  }
+
+  &__close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #999;
+    padding: 0;
+    margin-top: 2px;
+    
+    &:hover {
+      color: #666;
+    }
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  pointer-events: none;
+
+  .toast {
+    pointer-events: auto;
+  }
+}
